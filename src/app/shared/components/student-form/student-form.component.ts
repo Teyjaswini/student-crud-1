@@ -40,7 +40,7 @@ export class StudentFormComponent implements OnInit, OnChanges {
   };
 
   constructor(
-    private StudentService: StudentService
+    private studentService: StudentService
   ) { }
 
   ngOnInit(): void { }
@@ -61,14 +61,6 @@ export class StudentFormComponent implements OnInit, OnChanges {
 
       this.isInEditMode = false;
 
-      this.studentObj = {
-        fname: '',
-        lname: '',
-        email: '',
-        contact: '',
-        isActive: true,
-        stdId: ''
-      };
     }
   }
 
@@ -76,7 +68,7 @@ export class StudentFormComponent implements OnInit, OnChanges {
 
     let stdObj: IStudent = {
       ...this.studentObj,
-      stdId: this.StudentService.uuid()
+      stdId: this.studentService.uuid()
     };
 
     this.emitNewStd.emit(stdObj);

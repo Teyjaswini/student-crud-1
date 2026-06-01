@@ -24,7 +24,7 @@ export class StudentDashboardComponent implements OnInit {
 
   onAddStudent(std: IStudent) {
 
-    this.studentsArr.unshift(std);
+    this.studentsArr.push(std);
 
     this.snackBar.openSnackBar(
       `The student with id ${std.stdId} added successfully !!!`
